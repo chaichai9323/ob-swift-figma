@@ -2,6 +2,8 @@
 
 Read this reference only for a direct BaseCell request or after queue parsing finds `# BaseCell` or `## BaseCell`.
 
+Resolve the `GeneralOB` asset namespace and shared type names below with the module chosen in core-workflow. For example, `Focus` uses `Assets.xcassets/FocusOB` and the lookup `FocusOB/icon_back`.
+
 ## Absence
 
 BaseCell is optional. If no heading normalizes to `BaseCell`, skip every BaseCell design-evidence check and do not inspect, create, replace, or modify these shared targets for BaseCell work:

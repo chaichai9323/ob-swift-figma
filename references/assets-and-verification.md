@@ -6,19 +6,19 @@ Read this reference for asset work and before accepting any implementation.
 
 Export in a format and scale supported by both Figma and the project; SVG is valid when supported. Preserve transparency where required.
 
-- Put page assets under `GeneralOB/Assets.xcassets/GeneralOB/<page>/`.
-- Enable `"provides-namespace" : true` in both `GeneralOB/Contents.json` and `<page>/Contents.json`.
-- Use descriptive image-set names and reference them as `GeneralOB/<page>/<assetName>`.
+- Use the onboarding asset catalog in the app target. If the project keeps onboarding assets in the app's shared `Assets.xcassets`, use that catalog.
+- Put page assets under `Assets.xcassets/<obModule>/<page>/`. An explicit `Focus` prefix uses `FocusOB`. Default mode uses the existing `GeneralOB` namespace and naming conventions.
+- Enable `"provides-namespace": true` in the `properties` of both `<obModule>/Contents.json` and `<page>/Contents.json`. Reference each image as `<obModule>/<page>/<assetName>`, such as `FocusOB/welcome/hero`. Keep descriptive image-set names inside the namespace.
 - Keep existing root assets only when genuinely shared. Do not overwrite same-named assets unless explicitly requested.
 - Figma list icons are required assets; never replace them with system symbols. Preserve inherited `GeneralOBBaseCell.checkIcon` images.
-- BaseCell back-button export is the special shared contract in [basecell.md](basecell.md), not a page namespace.
+- Shared onboarding assets such as the BaseCell back button use the same module namespace directly, for example `FocusOB/icon_back`. Follow [basecell.md](basecell.md) for the back button's sizes.
 
 ## Per-Page Acceptance
 
 Each page agent verifies without `xcodebuild`:
 
-- **Source:** correct `OB<Page>VC` location/name/imports/localization; one page-case/pageData mapping; no forbidden reload, page-local `makeSelect*`, `contentMode`, system-symbol fallback, or unrelated changes.
-- **Project:** new Swift files are in the app target/source list; asset JSON and lookups resolve; announcement reference-only files remain outside the target.
+- **Source:** verify the VC filename, class and page factory use the resolved naming rule, and check imports, localization and the one-to-one page-case/pageData mapping. Check for forbidden reload, page-local `makeSelect*`, `contentMode`, system-symbol fallback, or unrelated changes.
+- **Project:** new Swift files are in the app target/source list. Verify namespace JSON and asset lookups agree with the selected prefix or default, and announcement reference-only files remain outside the target.
 - **Visual:** compare the rendered page at the relevant device size with every Figma state; inspect title/subtitle stacking, safe areas, small screens, iPad behavior, long localization, tall-page scrolling, fixed continue button, disabled/selected states, touch targets, and blank assets.
 - **Interaction:** exercise navigation chrome, continue-button state, links, selection restore/save, multi-select behavior, and every announcement constraint.
 

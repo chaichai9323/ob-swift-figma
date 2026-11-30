@@ -46,7 +46,7 @@ require_text "$skill_root/SKILL.md" "references/assets-and-verification.md"
 require_text "$skill_root/SKILL.md" "compatibility index"
 require_text "$skill_root/SKILL.md" "audit material"
 require_text "$skill_root/agents/interface.yaml" "lazy reference router"
-require_text "$skill_root/manifest.json" '"version": "0.3.0"'
+require_text "$skill_root/manifest.json" '"version": "2.1.0"'
 require_absent "$skill_root/SKILL.md" "references/queue-and-basecell.md"
 require_absent "$skill_root/SKILL.md" 'Read `references/implementation-workflow.md` for the execution checklist.'
 require_absent "$skill_root/SKILL.md" 'Read `reports/output-risk-profile.md` before final delivery.'

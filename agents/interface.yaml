@@ -1,7 +1,7 @@
 interface:
   display_name: "OB Swift Figma"
   short_description: "Implement Figma onboarding screens in GeneralOB UIKit projects"
-  default_prompt: "Use $ob-swift-figma in the current project. Follow its lazy reference router, preserve GeneralOB architecture, treat BaseCell as optional, honor OBFigma concurrency and announcements, and verify each page before the single final build."
+  default_prompt: "Use $ob-swift-figma in the current project. Read or record the explicit prefix in OBFigma.md and apply it to the copied scaffold, new VC names, and asset namespace. Use existing default names when no prefix is chosen. Follow the lazy reference router, queue announcements and concurrency, and verify pages before the final build."
 compatibility:
   canonical_format: "agent-skills"
   adapter_targets: ["openai", "claude", "generic", "vscode"]

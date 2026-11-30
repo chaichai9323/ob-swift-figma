@@ -2,6 +2,14 @@
   "recommended_threshold": 0.5,
   "should_trigger": [
     {
+      "text": "使用 ob-swift-figma 初始化 UIKit onboarding，文件前缀使用 Focus，将模板 GeneralOB 改成 FocusOB，文件名、类名和引用同步改名。",
+      "family": "custom_prefix"
+    },
+    {
+      "text": "按 OBFigma.md 里已记录的 Focus 前缀继续实现 UIKit onboarding，新页面使用 FocusOBWelcomeVC.swift 和 FocusOB Asset Catalog 命名空间。",
+      "family": "persisted_prefix"
+    },
+    {
       "text": "根据这个 Figma 页面在当前 Swift iOS 项目里实现 GeneralOB 页面，复用已有 UIKit 组件。",
       "family": "figma_page"
     },

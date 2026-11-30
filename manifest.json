@@ -1,7 +1,7 @@
 {
   "name": "ob-swift-figma",
-  "version": "0.3.0",
-  "updated_at": "2026-08-27",
+  "version": "2.1.0",
+  "updated_at": "2026-11-30",
   "owner": "Yao Team",
   "status": "active",
   "maturity_tier": "production",
@@ -35,8 +35,9 @@
     "evals/verify_base_cell_section_rule.sh",
     "evals/verify_parallel_execution_rule.sh"
   ],
-  "output_contract": "Integrated UIKit Swift onboarding code inside the existing GeneralOB architecture, with required preflights, one-to-one page mapping, announcement compliance, persisted selection where applicable, namespaced assets, focused per-page evidence, page-specific commits, and one final workspace/project scheme build. Queue and BaseCell behavior follow their routed reference without modifying unrelated user work.",
-  "execution_policy": "Always load core-workflow; lazily load queue, BaseCell, page, option, and asset/verification references independently. Missing BaseCell does not load or gate on BaseCell rules. Each eligible queue page owns one isolated agent/worktree/commit; the parent owns status markers, ordered integration, and the final build.",
+  "output_contract": "Integrated UIKit Swift onboarding code inside the GeneralOB template architecture under the resolved prefix, with consistent copied folder/file/type/reference renaming, required preflights, one-to-one page mapping, announcement compliance, persisted selection where applicable, namespaced assets, focused per-page evidence, page-specific commits, and one final workspace/project scheme build. Queue and BaseCell behavior follow their routed reference without modifying unrelated user work.",
+  "execution_policy": "Resolve the prefix before execution using the current user choice, the working OBFigma.md, or the choice already made in this conversation. Ask once when unknown. Always load core-workflow and lazily load queue, BaseCell, page, option, and asset/verification references. Missing BaseCell skips BaseCell rules. Each eligible queue page owns one isolated agent/worktree/commit. The parent owns the prefix setting, status markers, ordered integration, and final build.",
+  "prefix_policy": "Record an explicit prefix in the opening OBFigma.md setting OB 文件前缀: <Prefix>. Use <Prefix>OB for copied scaffold names and asset namespaces, and <Prefix>OB<Page>VC for new page controllers and their Swift filenames. Default mode uses GeneralOB for the scaffold and asset namespace and OB<Page>VC for new page controllers. Apply the same naming rule to references and Xcode entries.",
   "agent_dispatch": "Parse the queue before dispatch. Serial mode runs one page at a time. Concurrent mode runs document-ordered batches of up to three isolated page agents and integrates the complete batch in order.",
   "parallel_execution_policy": "Opening 是否并发完成执行 true runs three eligible pages concurrently, or the remaining count below three; false or missing is serial. Invalid/conflicting values stop dispatch. BaseCell consumes no page-agent slot.",
   "base_cell_section_policy": "BaseCell is optional. Absence is valid and skips BaseCell evidence and shared edits. When present, it is not a page: update only the existing GeneralOBBaseCell, GeneralOBVC.nextButton, GeneralOB namespace metadata, and 44 pt GeneralOB/icon_back PNGs; put unselected UI in baseView and selected container effects in selectedBaseView.",

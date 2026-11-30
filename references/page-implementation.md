@@ -10,7 +10,8 @@ List the page's announcement constraints and any resolved `OB-Task-Doc` referenc
 
 ## GeneralOB Mapping
 
-- Create the implementation under `GeneralOB/Pages` as `OB<Page>VC.swift` with class `OB<Page>VC`, where `<Page>` is the PascalCase `GeneralOBPage` case.
+- Create the controller under `<obModule>/Pages`. Use the same name for the Swift file stem and class. With an explicit prefix use `<Prefix>OB<Page>VC`, for example `FocusOB/Pages/FocusOBWelcomeVC.swift` with class `FocusOBWelcomeVC`. In default mode use `GeneralOB/Pages/OBWelcomeVC.swift` with class `OBWelcomeVC`. Derive `<Page>` from the PascalCase page case.
+- Use the chosen class in the matching page factory (`page.vc`), other new references, and Xcode source entries. The naming rule also applies to any other new VC created for the page.
 - Map one Figma page block to exactly one `GeneralOBPage` case, one page implementation, and one matching `GeneralOBPage.pageData` branch. Multiple links remain states inside that mapping.
 - Ordinary pages inherit `GeneralOBVC`. Option pages follow [option-pages.md](option-pages.md).
 - Use existing `GeneralOBViewModel`, `OnboardingPagesDataSource`, router/container callbacks, and nearby lifecycle/initializer patterns.

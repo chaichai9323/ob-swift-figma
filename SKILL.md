@@ -7,7 +7,7 @@ metadata:
 
 # OB Swift Figma
 
-Implement inside the existing GeneralOB architecture. Reuse project components, helpers, assets, fonts, and layout conventions; do not generate a parallel onboarding framework.
+Implement inside the GeneralOB template architecture, using the resolved project prefix. Reuse project components, helpers, assets, fonts, and layout conventions.
 
 ## Reference Router
 
@@ -24,8 +24,9 @@ Do not load unrelated references. [implementation-workflow.md](references/implem
 
 ## Invariants
 
-- Preflight `OB-Task-Doc` and the complete GeneralOB scaffold before Figma work.
-- Treat each page block as one `GeneralOBPage` plus one `OB<Page>VC`; multiple links are states of that page. Announcements override conflicting generic rules.
+- Resolve the file prefix before execution. Record an explicit prefix in `OBFigma.md` and reuse it for new VC names and asset namespaces. Follow core-workflow for default naming.
+- Preflight `OB-Task-Doc` and the complete resolved scaffold before Figma work.
+- Treat each page block as one page case plus one matching VC. Multiple links are states of that page. Announcements override conflicting generic rules.
 - Keep pages under `GeneralOB/Pages`, localize visible strings with `#Localized`, and preserve existing UIKit base-class behavior.
 - Page agents own one page, one isolated worktree, and one commit. The parent owns queue markers, shared BaseCell work, ordered integration, and the single final build.
 - Never stage or overwrite unrelated user changes.
